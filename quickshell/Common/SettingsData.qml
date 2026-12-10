@@ -283,6 +283,7 @@ Singleton {
     property bool niriTabletMapToFocusedWindow: Spec.SPEC.niriTabletMapToFocusedWindow.def
     property string niriTabletMapToOutput: Spec.SPEC.niriTabletMapToOutput.def
     property bool niriTabletLeftHanded: Spec.SPEC.niriTabletLeftHanded.def
+    property string niriTouchMapToOutput: Spec.SPEC.niriTouchMapToOutput.def
     property bool hyprlandSwallowFocusClick: Spec.SPEC.hyprlandSwallowFocusClick.def
     property bool hyprlandTabletEnabled: Spec.SPEC.hyprlandTabletEnabled.def
     property string mouseAccelProfile: Spec.SPEC.mouseAccelProfile.def
