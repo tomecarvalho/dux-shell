@@ -348,6 +348,13 @@ Item {
                 settingKey: "touchscreenSettings"
                 iconName: "touch_app"
 
+                SettingsNoteRow {
+                    noteIconName: "info"
+                    tint: Theme.primary
+                    tintBackground: Theme.primaryHover
+                    text: I18n.tr("Changing this replaces the touch section in your niri config", "niri touchscreen card note")
+                }
+
                 SettingsDropdownRow {
                     readonly property var outputNames: root.niriOutputNames(SettingsData.niriTouchMapToOutput)
 
@@ -355,7 +362,6 @@ Item {
                     tags: ["touchscreen", "touch", "screen", "finger", "map", "output", "display", "monitor"]
                     settingKey: "niriTouchMapToOutput"
                     text: I18n.tr("Map to output", "niri touchscreen dropdown, the display that touches land on")
-                    description: I18n.tr("Choosing a display replaces the touch section in your niri config", "niri touchscreen map to output description")
                     currentValue: SettingsData.niriTouchMapToOutput
                     emptyText: I18n.tr("Default")
                     optionValues: [""].concat(outputNames)
