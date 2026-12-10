@@ -17965,25 +17965,19 @@
     "tabIndex": 44,
     "category": "Mouse & touchpad",
     "keywords": [
-      "choosing",
-      "config",
       "display",
       "finger",
       "input",
       "map",
       "monitor",
       "mouse",
-      "niri",
       "output",
-      "replaces",
       "screen",
-      "section",
       "touch",
       "touchpad",
       "touchscreen"
     ],
     "parentLabel": "Input",
-    "description": "Choosing a display replaces the touch section in your niri config",
     "conditionKey": "isNiri"
   },
   {
