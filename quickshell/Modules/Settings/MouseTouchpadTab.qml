@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import qs.Common
 import qs.Services
 import qs.Modules.Settings.Widgets
@@ -9,17 +10,20 @@ Item {
     LayoutMirroring.enabled: I18n.isRtl
     LayoutMirroring.childrenInherit: true
 
-    function niriOutputNames(saved) {
-        const names = Object.keys(NiriService.outputs).sort();
+    readonly property var niriOutputNames: Object.keys(NiriService.outputs)
+    readonly property var screenNames: Quickshell.screens.map(screen => screen.name)
+
+    function outputChoices(connected, saved) {
+        const names = connected.slice().sort();
         if (saved && !names.includes(saved))
             names.push(saved);
         return names;
     }
 
-    function niriOutputLabel(name) {
-        if (name in NiriService.outputs)
+    function outputLabel(connected, name) {
+        if (connected.includes(name))
             return name;
-        return I18n.tr("%1 (%2)", "niri input device output option, display name and its state").arg(name).arg(I18n.tr("Disconnected"));
+        return I18n.tr("%1 (%2)", "input device output option, display name and its state").arg(name).arg(I18n.tr("Disconnected"));
     }
 
     ConfigInclude {
@@ -339,7 +343,7 @@ Item {
         }
 
         SettingsDeferred {
-            when: CompositorService.isNiri
+            when: CompositorService.supportsInputConfig
 
             SettingsCard {
                 width: parent.width
@@ -349,6 +353,7 @@ Item {
                 iconName: "touch_app"
 
                 SettingsNoteRow {
+                    visible: CompositorService.isNiri
                     noteIconName: "info"
                     tint: Theme.primary
                     tintBackground: Theme.primaryHover
@@ -356,17 +361,16 @@ Item {
                 }
 
                 SettingsDropdownRow {
-                    readonly property var outputNames: root.niriOutputNames(SettingsData.niriTouchMapToOutput)
+                    readonly property var outputNames: root.outputChoices(root.screenNames, SettingsData.touchMapToOutput)
 
-                    visible: CompositorService.isNiri
                     tags: ["touchscreen", "touch", "screen", "finger", "map", "output", "display", "monitor"]
-                    settingKey: "niriTouchMapToOutput"
-                    text: I18n.tr("Map to output", "niri touchscreen dropdown, the display that touches land on")
-                    currentValue: SettingsData.niriTouchMapToOutput
+                    settingKey: "touchMapToOutput"
+                    text: I18n.tr("Map to output", "touchscreen dropdown, the display that touches land on")
+                    currentValue: SettingsData.touchMapToOutput
                     emptyText: I18n.tr("Default")
                     optionValues: [""].concat(outputNames)
-                    options: [I18n.tr("Default")].concat(outputNames.map(name => root.niriOutputLabel(name)))
-                    onValueChanged: value => SettingsData.set("niriTouchMapToOutput", value)
+                    options: [I18n.tr("Default")].concat(outputNames.map(name => root.outputLabel(root.screenNames, name)))
+                    onValueChanged: value => SettingsData.set("touchMapToOutput", value)
                 }
             }
         }
@@ -399,7 +403,7 @@ Item {
                 }
 
                 SettingsDropdownRow {
-                    readonly property var outputNames: root.niriOutputNames(SettingsData.niriTabletMapToOutput)
+                    readonly property var outputNames: root.outputChoices(root.niriOutputNames, SettingsData.niriTabletMapToOutput)
 
                     visible: CompositorService.isNiri
                     tags: ["tablet", "pen", "stylus", "drawing", "map", "output", "display", "monitor"]
@@ -408,7 +412,7 @@ Item {
                     currentValue: SettingsData.niriTabletMapToOutput
                     emptyText: I18n.tr("All displays")
                     optionValues: [""].concat(outputNames)
-                    options: [I18n.tr("All displays")].concat(outputNames.map(name => root.niriOutputLabel(name)))
+                    options: [I18n.tr("All displays")].concat(outputNames.map(name => root.outputLabel(root.niriOutputNames, name)))
                     onValueChanged: value => SettingsData.set("niriTabletMapToOutput", value)
                 }
 

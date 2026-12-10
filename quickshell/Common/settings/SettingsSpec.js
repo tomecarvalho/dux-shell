@@ -423,10 +423,6 @@ var LOCAL_SPEC = {
         def: false,
         onChange: "updateCompositorInput"
     },
-    niriTouchMapToOutput: {
-        def: "",
-        onChange: "updateCompositorInput"
-    },
     hyprlandSwallowFocusClick: {
         def: false,
         onChange: "updateCompositorInput"
@@ -513,6 +509,10 @@ var LOCAL_SPEC = {
     },
     touchpadTapToClick: {
         def: true,
+        onChange: "updateCompositorInput"
+    },
+    touchMapToOutput: {
+        def: "",
         onChange: "updateCompositorInput"
     },
     keyboardLayouts: {

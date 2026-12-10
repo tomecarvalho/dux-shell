@@ -17960,7 +17960,7 @@
     "conditionKey": "isNiri"
   },
   {
-    "section": "niriTouchMapToOutput",
+    "section": "touchMapToOutput",
     "label": "Map to output",
     "tabIndex": 44,
     "category": "Mouse & touchpad",
@@ -17978,7 +17978,7 @@
       "touchscreen"
     ],
     "parentLabel": "Input",
-    "conditionKey": "isNiri"
+    "conditionKey": "pointerCapable"
   },
   {
     "section": "mouseMiddleEmulation",
@@ -18341,7 +18341,7 @@
     ],
     "parentLabel": "Input",
     "icon": "touch_app",
-    "conditionKey": "isNiri"
+    "conditionKey": "inputCapable"
   },
   {
     "section": "keyboardBehaviorSettings",

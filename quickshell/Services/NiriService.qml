@@ -1929,7 +1929,7 @@ window-rule {
         }
 
         // Same whole-section replacement as tablet
-        const touchOutput = typeof SettingsData !== "undefined" ? SettingsData.niriTouchMapToOutput : "";
+        const touchOutput = typeof SettingsData !== "undefined" ? SettingsData.touchMapToOutput : "";
         if (touchOutput)
             inputContent += `    touch {\n        map-to-output ${kdlString(touchOutput)}\n    }\n`;
 
