@@ -17960,6 +17960,33 @@
     "conditionKey": "isNiri"
   },
   {
+    "section": "niriTouchMapToOutput",
+    "label": "Map to output",
+    "tabIndex": 44,
+    "category": "Mouse & touchpad",
+    "keywords": [
+      "choosing",
+      "config",
+      "display",
+      "finger",
+      "input",
+      "map",
+      "monitor",
+      "mouse",
+      "niri",
+      "output",
+      "replaces",
+      "screen",
+      "section",
+      "touch",
+      "touchpad",
+      "touchscreen"
+    ],
+    "parentLabel": "Input",
+    "description": "Choosing a display replaces the touch section in your niri config",
+    "conditionKey": "isNiri"
+  },
+  {
     "section": "mouseMiddleEmulation",
     "label": "Middle click emulation",
     "tabIndex": 44,
@@ -18303,6 +18330,24 @@
     "parentLabel": "Input",
     "icon": "trackpad_input_2",
     "conditionKey": "inputCapable"
+  },
+  {
+    "section": "touchscreenSettings",
+    "label": "Touchscreen",
+    "tabIndex": 44,
+    "category": "Mouse & touchpad",
+    "keywords": [
+      "finger",
+      "input",
+      "mouse",
+      "screen",
+      "touch",
+      "touchpad",
+      "touchscreen"
+    ],
+    "parentLabel": "Input",
+    "icon": "touch_app",
+    "conditionKey": "isNiri"
   },
   {
     "section": "keyboardBehaviorSettings",
