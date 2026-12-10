@@ -17960,7 +17960,7 @@
     "conditionKey": "isNiri"
   },
   {
-    "section": "touchMapToOutput",
+    "section": "touchscreenMapToOutput",
     "label": "Map to output",
     "tabIndex": 44,
     "category": "Mouse & touchpad",

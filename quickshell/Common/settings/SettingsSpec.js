@@ -511,7 +511,7 @@ var LOCAL_SPEC = {
         def: true,
         onChange: "updateCompositorInput"
     },
-    touchMapToOutput: {
+    touchscreenMapToOutput: {
         def: "",
         onChange: "updateCompositorInput"
     },

@@ -183,7 +183,7 @@ test("layout: 0.57 options write nothing at Hyprland's defaults and only their o
         [{ hyprlandBlurProportional: true }, "proportional = true,"],
         [{ hyprlandSwallowFocusClick: true }, "swallow_focus_click = true,"],
         [{ hyprlandTabletEnabled: false }, "enabled = false,"],
-        [{ touchMapToOutput: "eDP-1" }, 'output = "eDP-1",'],
+        [{ touchscreenMapToOutput: "eDP-1" }, 'output = "eDP-1",'],
         [{ hyprlandBlurVariant: "drops", hyprlandBlurDropsSpeed: 0 }, "speed = 0,"],
         [{ hyprlandBlurVariant: "heat_shimmer", hyprlandBlurHeatShimmerSpeed: 0 }, "speed = 0,"]
     ];

@@ -361,16 +361,16 @@ Item {
                 }
 
                 SettingsDropdownRow {
-                    readonly property var outputNames: root.outputChoices(root.screenNames, SettingsData.touchMapToOutput)
+                    readonly property var outputNames: root.outputChoices(root.screenNames, SettingsData.touchscreenMapToOutput)
 
                     tags: ["touchscreen", "touch", "screen", "finger", "map", "output", "display", "monitor"]
-                    settingKey: "touchMapToOutput"
+                    settingKey: "touchscreenMapToOutput"
                     text: I18n.tr("Map to output", "touchscreen dropdown, the display that touches land on")
-                    currentValue: SettingsData.touchMapToOutput
+                    currentValue: SettingsData.touchscreenMapToOutput
                     emptyText: I18n.tr("Default")
                     optionValues: [""].concat(outputNames)
                     options: [I18n.tr("Default")].concat(outputNames.map(name => root.outputLabel(root.screenNames, name)))
-                    onValueChanged: value => SettingsData.set("touchMapToOutput", value)
+                    onValueChanged: value => SettingsData.set("touchscreenMapToOutput", value)
                 }
             }
         }
