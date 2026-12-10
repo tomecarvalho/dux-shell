@@ -10,18 +10,17 @@ Item {
     LayoutMirroring.enabled: I18n.isRtl
     LayoutMirroring.childrenInherit: true
 
-    readonly property var niriOutputNames: Object.keys(NiriService.outputs)
     readonly property var screenNames: Quickshell.screens.map(screen => screen.name)
 
-    function outputChoices(connected, saved) {
-        const names = connected.slice().sort();
+    function outputChoices(saved) {
+        const names = screenNames.slice().sort();
         if (saved && !names.includes(saved))
             names.push(saved);
         return names;
     }
 
-    function outputLabel(connected, name) {
-        if (connected.includes(name))
+    function outputLabel(name) {
+        if (screenNames.includes(name))
             return name;
         return I18n.tr("%1 (%2)", "input device output option, display name and its state").arg(name).arg(I18n.tr("Disconnected"));
     }
@@ -343,7 +342,7 @@ Item {
         }
 
         SettingsDeferred {
-            when: CompositorService.supportsInputConfig
+            when: CompositorService.supportsInputConfig && (!CompositorService.isHyprland || HyprlandService.hyprSupports("input:touchdevice:output"))
 
             SettingsCard {
                 width: parent.width
@@ -361,7 +360,7 @@ Item {
                 }
 
                 SettingsDropdownRow {
-                    readonly property var outputNames: root.outputChoices(root.screenNames, SettingsData.touchscreenMapToOutput)
+                    readonly property var outputNames: root.outputChoices(SettingsData.touchscreenMapToOutput)
 
                     tags: ["touchscreen", "touch", "screen", "finger", "map", "output", "display", "monitor"]
                     settingKey: "touchscreenMapToOutput"
@@ -369,7 +368,7 @@ Item {
                     currentValue: SettingsData.touchscreenMapToOutput
                     emptyText: I18n.tr("Default")
                     optionValues: [""].concat(outputNames)
-                    options: [I18n.tr("Default")].concat(outputNames.map(name => root.outputLabel(root.screenNames, name)))
+                    options: [I18n.tr("Default")].concat(outputNames.map(name => root.outputLabel(name)))
                     onValueChanged: value => SettingsData.set("touchscreenMapToOutput", value)
                 }
             }
@@ -403,7 +402,7 @@ Item {
                 }
 
                 SettingsDropdownRow {
-                    readonly property var outputNames: root.outputChoices(root.niriOutputNames, SettingsData.niriTabletMapToOutput)
+                    readonly property var outputNames: root.outputChoices(SettingsData.niriTabletMapToOutput)
 
                     visible: CompositorService.isNiri
                     tags: ["tablet", "pen", "stylus", "drawing", "map", "output", "display", "monitor"]
@@ -412,7 +411,7 @@ Item {
                     currentValue: SettingsData.niriTabletMapToOutput
                     emptyText: I18n.tr("All displays")
                     optionValues: [""].concat(outputNames)
-                    options: [I18n.tr("All displays")].concat(outputNames.map(name => root.outputLabel(root.niriOutputNames, name)))
+                    options: [I18n.tr("All displays")].concat(outputNames.map(name => root.outputLabel(name)))
                     onValueChanged: value => SettingsData.set("niriTabletMapToOutput", value)
                 }
 
