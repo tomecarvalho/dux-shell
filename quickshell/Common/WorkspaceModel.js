@@ -358,7 +358,7 @@ function hyprlandWorkspaceMatches(ws, record) {
 }
 
 // Hyprland overlays a special workspace on the monitor's regular one, so active comes from the tracked overlay, not ws.active
-function hyprlandSpecialWorkspaces(raw, screenName, followFocus, occupiedOnly) {
+function hyprlandSpecialWorkspaces(raw, screenName, followFocus, occupiedOnly, hideEmptyDefault) {
     const perMonitor = !!screenName && !followFocus;
     const visible = raw.visibleSpecials ?? {};
     const toplevels = raw.toplevels;
@@ -376,28 +376,31 @@ function hyprlandSpecialWorkspaces(raw, screenName, followFocus, occupiedOnly) {
             special: true
         };
     }).filter(ws => !occupiedOnly || ws.active || toplevels.some(tl => hyprlandWorkspaceMatches(tl.workspace, ws))).sort((a, b) => a.name.localeCompare(b.name));
-    // the default scratchpad is always offered so it can be opened before Hyprland has created it
-    if (!specials.some(ws => ws.name === "special"))
-        specials.push({
-            id: null,
-            idx: null,
-            name: "special",
-            output: screenName ?? "",
-            active: isVisible("special:special"),
-            placeholder: false,
-            urgent: false,
-            special: true
-        });
-    return specials;
+    if (specials.some(ws => ws.name === "special"))
+        return specials;
+    // offered on every monitor, since it opens on the focused one, and before Hyprland has created it
+    const fallback = {
+        id: null,
+        idx: null,
+        name: "special",
+        output: screenName ?? "",
+        active: isVisible("special:special"),
+        placeholder: false,
+        urgent: false,
+        special: true
+    };
+    if (hideEmptyDefault && !fallback.active && !hyprlandWorkspaceOccupied(toplevels, fallback))
+        return specials;
+    return specials.concat(fallback);
 }
 
-function hyprlandWorkspacesForScreen(raw, screenName, followFocus, occupiedOnly, minCount, showSpecial, showEmpty) {
+function hyprlandWorkspacesForScreen(raw, screenName, followFocus, occupiedOnly, minCount, showSpecial, showEmpty, occupiedSpecialsOnly) {
     const listed = hyprlandListedWorkspaces(raw, screenName, followFocus, occupiedOnly);
     const highest = showEmpty && !occupiedOnly ? Math.max(0, ...listed.map(ws => ws.id)) : 0;
     const regular = hyprlandPersistentWorkspaces(raw, listed, screenName, followFocus, Math.max(minCount ?? 0, highest));
     if (!showSpecial)
         return regular;
-    return regular.concat(hyprlandSpecialWorkspaces(raw, screenName, followFocus, occupiedOnly));
+    return regular.concat(hyprlandSpecialWorkspaces(raw, screenName, followFocus, occupiedOnly, occupiedOnly && occupiedSpecialsOnly));
 }
 
 function hyprlandScrollWorkspaces(raw, screenName, followFocus) {

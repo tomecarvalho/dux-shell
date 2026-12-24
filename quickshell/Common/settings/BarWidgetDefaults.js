@@ -132,6 +132,7 @@ var DEFAULTS = {
         workspaceMoveToOutput: false,
         showOccupiedWorkspacesOnly: false,
         showSpecialWorkspaces: false,
+        showOccupiedSpecialWorkspacesOnly: false,
         showEmptyWorkspaces: false,
         scrollEnabled: true,
         reverseScrolling: false,

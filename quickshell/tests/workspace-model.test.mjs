@@ -235,6 +235,22 @@ test("hyprland special workspaces are opt-in, listed last on their monitor and a
     assert.deepEqual(plain(model.hyprlandActiveWorkspace(raw, "DP-1")), { id: -98, idx: null, name: "scratch", output: "DP-1", active: true, placeholder: false, special: true });
 });
 
+test("hyprland occupied only hides the empty default scratchpad when extended to specials", () => {
+    const raw = hyprland("twoScreens");
+    const names = (screen, occupiedOnly) => pick(model.hyprlandWorkspacesForScreen(raw, screen, false, occupiedOnly, 0, true, false, true), "name");
+    assert.deepEqual(names("DP-1", true), ["1", "3"]);
+    assert.deepEqual(names("DP-1", false), ["1", "3", "scratch", "special"]);
+    raw.visibleSpecials = { "DP-1": "special:special" };
+    assert.deepEqual(names("DP-1", true), ["1", "3", "special"]);
+    raw.visibleSpecials = {};
+    const special = { id: -99, name: "special:special", monitor: raw.monitors.find(m => m.name === "DP-1") };
+    raw.workspaces.push(special);
+    assert.deepEqual(names("DP-1", true), ["1", "3"]);
+    raw.toplevels.push({ workspace: special, wayland: null });
+    assert.deepEqual(names("DP-1", true), ["1", "3", "special"]);
+    assert.equal(names("HDMI-A-1", true).at(-1), "special");
+});
+
 test("hyprland visible specials come from the native monitor property, not the stale query", () => {
     const closed = { specialWorkspace: { address: "", type: "", name: "" } };
     const open = { specialWorkspace: { name: "special:foo" } };

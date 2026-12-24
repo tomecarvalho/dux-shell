@@ -151,6 +151,14 @@ Column {
             checked: root.page.value("showSpecialWorkspaces")
             onToggled: checked => root.page.set("showSpecialWorkspaces", checked)
         }
+
+        SettingsToggleRow {
+            text: I18n.tr("Show occupied scratchpads only", "workspace switcher toggle, hyprland: extends show occupied only to the default special workspace")
+            description: I18n.tr("Hides the default scratchpad while it is empty and closed", "workspace switcher show occupied scratchpads only toggle description")
+            visible: CompositorService.isHyprland && root.page.value("showOccupiedWorkspacesOnly") && root.page.value("showSpecialWorkspaces")
+            checked: root.page.value("showOccupiedSpecialWorkspacesOnly")
+            onToggled: checked => root.page.set("showOccupiedSpecialWorkspacesOnly", checked)
+        }
     }
 
     WorkspaceAppearanceCard {

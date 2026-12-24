@@ -73,6 +73,7 @@ Item {
         showPadding: root.workspaceOption("showWorkspacePadding")
         paddingCount: root.workspaceOption("workspacePaddingCount")
         showSpecial: root.workspaceOption("showSpecialWorkspaces")
+        occupiedSpecialsOnly: root.workspaceOption("showOccupiedSpecialWorkspacesOnly")
         showEmpty: root.workspaceOption("showEmptyWorkspaces")
         reverseScrolling: root.workspaceOption("reverseScrolling")
     }

@@ -19,6 +19,7 @@ QtObject {
     property bool showPadding: false
     property int paddingCount: 0
     property bool showSpecial: false
+    property bool occupiedSpecialsOnly: false
     property bool showEmpty: false
     property bool reverseScrolling: false
 
@@ -59,6 +60,7 @@ QtObject {
             "showAllTags": showAllTags,
             "minCount": showPadding ? paddingCount : 0,
             "showSpecial": showSpecial,
+            "occupiedSpecialsOnly": occupiedSpecialsOnly,
             "showEmpty": showEmpty
         });
         const slots = slotList(baseList);
